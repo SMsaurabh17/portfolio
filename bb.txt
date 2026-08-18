@@ -1,3 +1,5 @@
+import React from 'react'
+
 const projects = [
   {
     title: "OrangeHRM Testing",
@@ -13,22 +15,23 @@ const projects = [
   },
 ]
 
-const skills = ["Manual Testing",
-                "Automation Testing",
-                "Cypress",
-                "Selenium",
-                "JavaScript",
-                "SQL",
-                "MySQL",
-                "API Testing",
-                "Postman",
-                "Git",
-                "GitHub",
-                "HTML",
-                "CSS",
-                "Agile",
-                "Python"
-              ]
+const skills = [
+  "Manual Testing",
+  "Automation Testing",
+  "Cypress",
+  "Selenium",
+  "JavaScript",
+  "SQL",
+  "MySQL",
+  "API Testing",
+  "Postman",
+  "Git",
+  "GitHub",
+  "HTML",
+  "CSS",
+  "Agile",
+  "Python"
+]
 
 function App() {
   return (
@@ -46,15 +49,31 @@ function App() {
       <main>
         <section className="hero" id="home">
           <div>
+            {/* --- Profile Image Added Here --- */}
+            <div className="profile-image-container" style={{ marginBottom: '1.5rem' }}>
+              <img 
+                src="profile.png" /* Replace with your actual image path or URL */
+                alt="Saurabh Mahajan" 
+                style={{
+                  width: '150px',
+                  height: '150px',
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  border: '2px solid var(--color-accent-primary, #a855f7)',
+                  boxShadow: '0 0 25px rgba(168, 85, 247, 0.4)'
+                }}
+              />
+            </div>
+
             <p className="eyebrow">Hi there, I am</p>
             <h1>Saurabh Mahajan</h1>
             <p className="subtitle">
               Software QA Engineer skilled in Manual Testing, Automation Testing,
               Cypress, Selenium, API Testing, SQL, Agile Methodology, and Defect
               Tracking. Passionate about delivering bug-free applications and
-              Continuously improving software quality.
+              continuously improving software quality.
             </p>
-             
+              
             <div className="hero-actions">
               <a href="#projects" className="button">View Work</a>
               <a href="#contact" className="button button-secondary">Get in Touch</a>
@@ -78,7 +97,7 @@ function App() {
         <section className="panel" id="about">
           <h2>About Me</h2>
           <p>
-             I am a Software QA Engineer with knowledge of Manual Testing,
+            I am a Software QA Engineer with knowledge of Manual Testing,
             Functional Testing, Regression Testing, Smoke Testing, API Testing,
             SQL, Selenium, and Cypress Automation. I enjoy finding defects,
             improving software quality, and learning new technologies.
@@ -115,7 +134,7 @@ function App() {
           </div>
         </section>
       </main>
-        <footer>
+      <footer>
         <p>© 2026 Saurabh Mahajan. All Rights Reserved.</p>
       </footer>
     </div>

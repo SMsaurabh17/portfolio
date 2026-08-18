@@ -33,6 +33,39 @@ const skills = [
   "Python"
 ]
 
+// --- Added Education Data ---
+const education = [
+  {
+    degree: "Master of Computer Application", // Update with your exact degree
+    institution: "Sb.Jain Institute of Technology, Management and Research",
+    year: "2025 - 2027",
+    details: "focused on software development, programming, database management, web technologies, and computer networks, enhancing my technical and analytical skills for real-world application development."
+  },
+
+  {
+    degree: "Bachelor of Commerce with Computer Application", // Update with your exact degree
+    institution: "Hislop College",
+    year: "2018 - 2021",
+    details: "It helped me build a strong foundation in commerce while developing technical skills in software and programming."
+  }
+]
+
+// --- Added Certifications Data ---
+const certifications = [
+  {
+    title: "Generative AI and AI Powered Testing Tool", // Update with your actual certificates
+    issuer: "Udemy",
+    year: "2025",
+    // credentialUrl: "#" // Optional: Link to your certificate
+  },
+  {
+    title: "Fundamentals of Digital Marketing",
+    issuer: "Google Digital Garage ",
+    year: "2023",
+    // credentialUrl: "#"
+  }
+]
+
 function App() {
   return (
     <div className="app-shell">
@@ -42,6 +75,8 @@ function App() {
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#certifications">Certifications</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -49,7 +84,7 @@ function App() {
       <main>
         <section className="hero" id="home">
           <div>
-            {/* --- Profile Image Added Here --- */}
+            {/* --- Profile Image --- */}
             <div className="profile-image-container" style={{ marginBottom: '1.5rem' }}>
               <img 
                 src="profile.png" /* Replace with your actual image path or URL */
@@ -120,7 +155,42 @@ function App() {
               <article key={project.title} className="project-card">
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
-                <a href={project.link}>Explore</a>
+                <a href={project.link} target="_blank" rel="noopener noreferrer">Explore</a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* --- Added Education Section --- */}
+        <section className="panel" id="education">
+          <h2>Education</h2>
+          <div className="education-list">
+            {education.map((item, index) => (
+              <div key={index} className="education-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                  <h3>{item.degree}</h3>
+                  <span className="year-tag">{item.year}</span>
+                </div>
+                <h4>{item.institution}</h4>
+                {item.details && <p>{item.details}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* --- Added Certifications Section --- */}
+        <section className="panel" id="certifications">
+          <h2>Certifications</h2>
+          <div className="certifications-grid">
+            {certifications.map((cert, index) => (
+              <article key={index} className="cert-card">
+                <h3>{cert.title}</h3>
+                <p className="cert-issuer">{cert.issuer} • {cert.year}</p>
+                {cert.credentialUrl && cert.credentialUrl !== "#" && (
+                  <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
+                    View Credential
+                  </a>
+                )}
               </article>
             ))}
           </div>
@@ -134,6 +204,7 @@ function App() {
           </div>
         </section>
       </main>
+      
       <footer>
         <p>© 2026 Saurabh Mahajan. All Rights Reserved.</p>
       </footer>
